@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1020">
+    <title>Internet Speed Checker</title>
+    <link rel="preconnect" href="https://speed.cloudflare.com">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="NetMeter home">
+          <span class="brand-icon" aria-hidden="true">⌁</span>
+          <span>net<span class="brand-accent">meter</span></span>
+        </a>
+        <span class="live-label"><span class="live-dot"></span> LIVE TEST</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">How fast is your <span>internet?</span></h1>
+        <p class="intro-copy">A quick check of your connection's download, upload and response time.</p>
+      </section>
+
+      <section class="test-card" aria-label="Internet speed test">
+        <div class="test-content">
+          <div class="gauge-pair">
+            <div class="gauge" id="download-gauge" role="img" aria-label="Download: not tested">
+              <div class="gauge-dial" aria-hidden="true">
+                <span class="gauge-scale gauge-scale-min">0</span>
+                <span class="gauge-scale gauge-scale-max">300</span>
+                <span class="gauge-needle"></span>
+                <span class="gauge-hub"></span>
+              </div>
+              <div class="gauge-inner">
+                <span class="gauge-label">DOWNLOAD</span>
+                <strong class="gauge-value" id="download-gauge-value">--</strong>
+                <span class="gauge-unit">Mbps</span>
+              </div>
+            </div>
+
+            <div class="gauge" id="upload-gauge" role="img" aria-label="Upload: not tested">
+              <div class="gauge-dial" aria-hidden="true">
+                <span class="gauge-scale gauge-scale-min">0</span>
+                <span class="gauge-scale gauge-scale-max">300</span>
+                <span class="gauge-needle"></span>
+                <span class="gauge-hub"></span>
+              </div>
+              <div class="gauge-inner">
+                <span class="gauge-label">UPLOAD</span>
+                <strong class="gauge-value" id="upload-gauge-value">--</strong>
+                <span class="gauge-unit">Mbps</span>
+              </div>
+            </div>
+          </div>
+          <p class="test-status" id="test-status" aria-live="polite">Ready when you are</p>
+          <button class="start-button" id="start-button" type="button">
+            <span class="button-icon" aria-hidden="true">▶</span>
+            <span id="button-label">Start speed test</span>
+          </button>
+          <p class="fine-print">Uses Cloudflare's public speed test service</p>
+        </div>
+
+        <div class="results" aria-label="Test summary">
+          <div class="result-item">
+            <span class="result-icon download-icon" aria-hidden="true">↓</span>
+            <span class="result-name">Download</span>
+            <strong class="result-value" id="download-result">-- <small>Mbps</small></strong>
+          </div>
+          <div class="result-item">
+            <span class="result-icon upload-icon" aria-hidden="true">↑</span>
+            <span class="result-name">Upload</span>
+            <strong class="result-value" id="upload-result">-- <small>Mbps</small></strong>
+          </div>
+          <div class="result-item">
+            <span class="result-icon ping-icon" aria-hidden="true">◉</span>
+            <span class="result-name">Ping</span>
+            <strong class="result-value" id="ping-result">-- <small>ms</small></strong>
+          </div>
+        </div>
+      </section>
+
+      <p class="error-message" id="error-message" role="alert" hidden></p>
+      <footer>For the most accurate result, pause downloads and close other streaming apps.</footer>
+    </main>
+  </body>
+</html>
